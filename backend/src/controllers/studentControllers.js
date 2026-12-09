@@ -1,27 +1,27 @@
 import { students, generateId } from "../data/studentData.js";
 
-export function getStudents(req, res) {
-  const { course } = req.query;
+export function getStudents(req,res){
+    const {course} = req.query;
 
-  if (course) {
-    const filtered = students.filter(
-      (s) => s.course.toLowerCase() === course.toLowerCase(),
+    if(course){
+        const filtered = students.filter(
+            (s) => s.course.toLowerCase() === course.toLowerCase()
+        );
+        return res.json(filtered);
+    }
+    res.json(students);
+};
+
+export function getStudentsById(req,res){
+    const id = Number(req.params.id);
+    const student = students.find(
+        (s)=> s.id === id
     );
-    return res.json(filtered);
-  }
-  res.json(students);
-}
-
-export function getStudentsById(req, res) {
-  const id = Number(req.params.id);
-  const student = students.find((s) => s.id === id);
-
-  if (!student) {
-    return res.status(404).json({ message: "Student not found" });
-  }
-
-  res.json(student);
-}
+    if(!student){
+        return res.status(404).json({message:"Not found"});
+    };
+    res.json(student);
+}; 
 
 export function createStudent(req, res) {
   const { name, course } = req.body;
