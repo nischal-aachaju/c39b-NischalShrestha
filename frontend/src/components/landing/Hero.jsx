@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Container from "../layout/Container";
 import Button from "../ui/Button";
 export default function Hero() {
@@ -19,7 +20,7 @@ export default function Hero() {
           to use portal that works on every screen.
         </p>
         <div className="flex flex-col gap-3 mt-8 sm:flex-row sm:justify-center">
-          <Button as="a" href="#" className="sm:min-w-44">
+          <Button as={Link} to="/" className="sm:min-w-44">
             Get started
           </Button>
           <Button as="a" href="#features" variant="outline">

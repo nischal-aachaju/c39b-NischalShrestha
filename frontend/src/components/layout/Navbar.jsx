@@ -11,7 +11,7 @@ import {Link} from "react-router-dom";
 
 const links = [
   { label: "Features", href: "#features" },
-  { label: "How it works", href: "#how" },
+  { label: "How it works", href: "#how",path:"/how" },
   { label: "Contact", href: "#contact" },
 ];
 export default function Navbar() {
@@ -26,13 +26,13 @@ export default function Navbar() {
         </Link>
         <nav className="items-center hidden gap-6 md:flex">
           {links.map((link) => (
-            <a
+            <Link to={link.path||"*"}
               key={link.href}
               href={link.href}
               className="text-slate-600 hover:text-brand-700"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="items-center hidden gap-3 md:flex">
@@ -56,14 +56,14 @@ export default function Navbar() {
         <div className="bg-white border-t border-slate-200 md:hidden">
           <Container className="flex flex-col gap-1 py-3">
             {links.map((link) => (
-              <a
+              <Link to={link.path||"*"}
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className="px-3 py-3 text-base rounded-lg text-slate-700 hover:bg-slate-100"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
             <div className="flex flex-col gap-2 mt-2">
               <Button as={Link} to="/login" variant="outline">
