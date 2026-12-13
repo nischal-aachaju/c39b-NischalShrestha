@@ -6,23 +6,38 @@ import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
-// import Button from "./components/ui/Button";
+import { useEffect } from "react";
+import { api } from "./api/Client";
+import Dashboard from "./pages/Dashboard";
+import GuestRoute from "./routes/GuestRoute";
+import ProtectedRoute from "./routes/ProtectedRoute";
+import Students from "./pages/Students";
 export default function App() {
+  useEffect(() => {
+    api("/health").then(console.log).catch(console.error);
+
+  }, [])
   return (
     <>
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
-          <Route path="*" element={<NotFound />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/forgotpassword" element={<ForgotPassword/>}/>
-          <Route path="/how" element={<HowItWorks />} />
-        </Route>
-        {/* <Route path="/" element={<Home />} /> */}
 
+          <Route path="/forgotpassword" element={<ForgotPassword />} />
+          <Route path="/how" element={<HowItWorks />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/students" element={<Students />} />
+          </Route>
+          <Route element={<GuestRoute />}>
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Route>
       </Routes>
 
     </>
   );
 }
+

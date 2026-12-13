@@ -6,48 +6,53 @@ import studentRoutes from './src/routes/studentRoutes.js';
 import { notFound } from './src/middleware/notFound.js';
 import { errorHandler } from './src/middleware/errorHandler.js';
 import { protect } from "./src/middleware/authMiddleware.js";
+import cors from "cors"
 
-const app=express();
-const PORT=3000;
+const app = express();
+const PORT = 3000;
 
-app.use (express.json());
-app.use (cookieParser());
-app.use ((req,res,next)=>{
-    console.log(`${ req.method} ${ req.url}`);
+app.use(cors({
+    origin: process.env.CLIENT_URL,
+    credentials: true,
+}))
+app.use(express.json());
+app.use(cookieParser());
+app.use((req, res, next) => {
+    console.log(`${req.method} ${req.url}`);
     next();
 });
 
-app.use("/api/students",protect,studentRoutes)
-app.use('/api/auth',authRoutes)
+app.use("/api/students", protect, studentRoutes)
+app.use('/api/auth', authRoutes)
 
-app.get("/",(req,res)=>{
-    res.send ("Hello coder, i am from backend")
+app.get("/", (req, res) => {
+    res.send("Hello coder, i am from backend")
 })
 
-app.get("/api/health",(req,res)=>{
+app.get("/api/health", (req, res) => {
     res.json({
-        status:"Ok",
+        status: "Ok",
         message: "The server is healthy"
     })
 })
 
-app.get("/api/about",(req,res)=>{
-    res.json ({
-        project:"class",
-        version:"v1.2.1"
+app.get("/api/about", (req, res) => {
+    res.json({
+        project: "class",
+        version: "v1.2.1"
     })
 })
 
 app.use(notFound);
 app.use(errorHandler);
-async function  start() {
-    try{
+async function start() {
+    try {
 
         await initDb();
-        app.listen(PORT,()=>{
-        console.log(`Server is running on port ${PORT}`);
-})
-    }catch (error ){
+        app.listen(PORT, () => {
+            console.log(`Server is running on port ${PORT}`);
+        })
+    } catch (error) {
         console.error("Could not start server:", error.message);
         process.exitCode = 1;
     }
