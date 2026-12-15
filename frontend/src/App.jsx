@@ -12,6 +12,8 @@ import Dashboard from "./pages/Dashboard";
 import GuestRoute from "./routes/GuestRoute";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import Students from "./pages/Students";
+import AdminUsers from "./pages/AdminUsers";
+import RoleRoute from "./routes/RoleRoutes";
 export default function App() {
   useEffect(() => {
     api("/health").then(console.log).catch(console.error);
@@ -40,4 +42,3 @@ export default function App() {
     </>
   );
 }
-
